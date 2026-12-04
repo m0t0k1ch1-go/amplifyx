@@ -8,7 +8,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/stretchr/testify/require"
 
-	"github.com/m0t0k1ch1-go/amplifyx/v2"
+	"github.com/m0t0k1ch1-go/amplifyx/v2/internal/amplifyx"
 	"github.com/m0t0k1ch1-go/amplifyx/v2/internal/testutil"
 )
 
