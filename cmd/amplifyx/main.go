@@ -27,18 +27,15 @@ func run(ctx context.Context) int {
 		args    amplifyx.Args
 	)
 	{
-		var kctx *kong.Context
-		{
-			var k *kong.Kong
-			{
-				if k, err = kong.New(&args); err != nil {
-					return fail(ctx, oops.Wrapf(err, "failed to initialize args parser"))
-				}
-			}
-
-			if kctx, err = k.Parse(os.Args[1:]); err != nil {
-				return fail(ctx, oops.Wrapf(err, "failed to parse args"))
-			}
+		var (
+			k    *kong.Kong
+			kctx *kong.Context
+		)
+		if k, err = kong.New(&args); err != nil {
+			return fail(ctx, oops.Wrapf(err, "failed to initialize args parser"))
+		}
+		if kctx, err = k.Parse(os.Args[1:]); err != nil {
+			return fail(ctx, oops.Wrapf(err, "failed to parse args"))
 		}
 
 		command = kctx.Command()
@@ -51,10 +48,8 @@ func run(ctx context.Context) int {
 	}
 
 	var app *amplifyx.App
-	{
-		if app, err = amplifyx.InitializeApp(ctx); err != nil {
-			return fail(ctx, oops.Wrapf(err, "failed to initialize app"))
-		}
+	if app, err = amplifyx.InitializeApp(ctx); err != nil {
+		return fail(ctx, oops.Wrapf(err, "failed to initialize app"))
 	}
 
 	if panicErr := oops.Recover(func() {
