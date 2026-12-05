@@ -20,18 +20,21 @@ func main() {
 }
 
 func run(ctx context.Context) int {
+	var err error
+
 	var (
 		command string
 		args    amplifyx.Args
 	)
 	{
-		k, err := kong.New(&args)
-		if err != nil {
+		var (
+			k    *kong.Kong
+			kctx *kong.Context
+		)
+		if k, err = kong.New(&args); err != nil {
 			return fail(ctx, oops.Wrapf(err, "failed to initialize args parser"))
 		}
-
-		kctx, err := k.Parse(os.Args[1:])
-		if err != nil {
+		if kctx, err = k.Parse(os.Args[1:]); err != nil {
 			return fail(ctx, oops.Wrapf(err, "failed to parse args"))
 		}
 
@@ -44,29 +47,27 @@ func run(ctx context.Context) int {
 		defer cancel()
 	}
 
-	app, err := amplifyx.InitializeApp(ctx)
-	if err != nil {
-		return fail(ctx, oops.Wrapf(err, "failed to initialize app"))
+	var app *amplifyx.App
+	{
+		if app, err = amplifyx.InitializeApp(ctx); err != nil {
+			return fail(ctx, oops.Wrapf(err, "failed to initialize app"))
+		}
 	}
 
-	{
-		var err error
-
-		if panicErr := oops.Recover(func() {
-			switch command {
-			case "deploy":
-				err = app.Deploy(ctx, args.Deploy)
-			case "version":
-				err = app.Version(ctx, args.Version)
-			default:
-				err = oops.Errorf("unsupported command: %s", command)
-			}
-		}); panicErr != nil {
-			err = panicErr
+	if panicErr := oops.Recover(func() {
+		switch command {
+		case "deploy":
+			err = app.Deploy(ctx, args.Deploy)
+		case "version":
+			err = app.Version(ctx, args.Version)
+		default:
+			err = oops.Errorf("unsupported command: %s", command)
 		}
-		if err != nil {
-			return fail(ctx, err)
-		}
+	}); panicErr != nil {
+		err = panicErr
+	}
+	if err != nil {
+		return fail(ctx, err)
 	}
 
 	return 0
