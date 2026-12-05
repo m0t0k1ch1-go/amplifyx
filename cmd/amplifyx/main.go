@@ -48,8 +48,10 @@ func run(ctx context.Context) int {
 	}
 
 	var app *amplifyx.App
-	if app, err = amplifyx.InitializeApp(ctx); err != nil {
-		return fail(ctx, oops.Wrapf(err, "failed to initialize app"))
+	{
+		if app, err = amplifyx.InitializeApp(ctx); err != nil {
+			return fail(ctx, oops.Wrapf(err, "failed to initialize app"))
+		}
 	}
 
 	if panicErr := oops.Recover(func() {
