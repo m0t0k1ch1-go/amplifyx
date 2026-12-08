@@ -2,6 +2,8 @@ module github.com/m0t0k1ch1-go/amplifyx/_tools
 
 go 1.27
 
+toolchain go1.27.4
+
 tool (
 	github.com/goforj/wire/cmd/wire
 	github.com/matryer/moq
