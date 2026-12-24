@@ -11,6 +11,10 @@ import (
 	"github.com/samber/oops"
 )
 
+var (
+	_ interface{ Validate() error } = DeployArgs{}
+)
+
 type DeployArgs struct {
 	AppID               string        `required:""`
 	Branch              string        `default:"main"`

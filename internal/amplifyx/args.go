@@ -6,6 +6,10 @@ import (
 	"github.com/samber/oops"
 )
 
+var (
+	_ interface{ Validate() error } = Args{}
+)
+
 type Args struct {
 	Timeout time.Duration `default:"10m"`
 
